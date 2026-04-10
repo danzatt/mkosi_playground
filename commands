@@ -1,0 +1,43 @@
+bash
+
+# Emerge baselayout and mount dev and proc
+emerge --usepkgonly --getbinpkg --ignore-built-slot-operator-deps=y --binpkg-changed-deps=n sys-apps/baselayout --nodeps
+mount --rbind /dev /build/amd64-usr/dev/
+mount --rbind  /proc/ /build/amd64-usr/proc/
+
+# emerge --with-bdeps=n --update --deep --newuse --verbose --backtrack=30 --select --usepkgonly --rebuilt-binaries=n --getbinpkg --jobs=16 @system coreos-devel/board-packages
+
+bash
+
+emerge \
+      --usepkgonly \
+      --getbinpkg \
+      --ignore-built-slot-operator-deps=y \
+      --binpkg-changed-deps=n \
+      --with-bdeps=n \
+      \
+      --jobs=16 \
+      \
+      app-shells/bash \
+      sys-libs/glibc \
+      sys-apps/coreutils \
+      sys-apps/grep \
+      sys-apps/sed \
+      sys-apps/gawk \
+      sys-apps/findutils \
+      sys-apps/shadow \
+      sys-apps/util-linux \
+      sys-apps/gentoo-functions \
+      app-arch/tar \
+      app-arch/gzip \
+      app-arch/lbzip2 \
+      app-arch/xz-utils \
+      sys-apps/portage
+
+# emerge --binpkg-changed-deps=n --ignore-built-slot-operator-deps=y --with-bdeps=n --update --deep --newuse --verbose --backtrack=30 --select --usepkgonly --rebuilt-binaries=n --getbinpkg --jobs=16 @system coreos-devel/board-packages
+
+bash
+
+emerge --update --deep --newuse --verbose --backtrack=30 --select --getbinpkg --rebuilt-binaries n @system coreos-devel/board-packages
+
+bash
